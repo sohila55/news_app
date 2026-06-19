@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/features/favortie/cubit/favorites_cubit.dart';
-import 'package:news_app/features/home/models/news_api_response.dart';
 
 class FavoritedIcon extends StatelessWidget {
   const FavoritedIcon({super.key, required this.article});
@@ -22,8 +22,7 @@ class FavoritedIcon extends StatelessWidget {
         }
 
         return InkWell(
-          onTap: () async =>
-              await context.read<FavoritesCubit>().toggleFavorites(article),
+          onTap: () => context.read<FavoritesCubit>().toggleFavorites(article),
 
           child: Container(
             decoration: BoxDecoration(

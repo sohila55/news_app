@@ -13,12 +13,14 @@ class SharedPrefs {
   /// getString
   Future<String?> getString(String key) async {
     final prefs = await SharedPreferences.getInstance();
+
     return prefs.getString(key);
   }
 
   /// set ListofString
   Future<void> setListString(String key, List<String> value) async {
     final prefs = await SharedPreferences.getInstance();
+
     await prefs.setStringList(key, value);
   }
 

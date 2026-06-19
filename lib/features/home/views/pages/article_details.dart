@@ -1,11 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/core/view/widgets/appbar_button.dart';
 import 'package:news_app/core/view/widgets/favorited_icon.dart';
-import 'package:news_app/features/home/models/news_api_response.dart';
 
 class ArticleDetails extends StatelessWidget {
   const ArticleDetails({super.key, required this.article});

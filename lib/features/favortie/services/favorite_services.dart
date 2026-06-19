@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/services/local_storage_db.dart';
 import 'package:news_app/core/utils/constants.dart';
-import 'package:news_app/features/home/models/news_api_response.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-class FavoriteServices {
+/*
+class FavoriteSharedPreferenceServices {
   //////////// add favorite ////////////////////////
   final prefs = SharedPrefs();
 
@@ -44,5 +44,36 @@ class FavoriteServices {
   Future<bool> isFavorite(String url) async {
     final favorites = await getFavorites();
     return favorites.any((element) => element.url == url);
+  }
+}
+
+
+*/
+
+class FavoriteHiveServices {
+  ////////////////////// add Favorite /////////////////////////////
+
+  // get the already-opened box
+  Box<Article> get _box => Hive.box<Article>('favorites');
+
+  //////////// add favorites /*/////////////////////
+  Future<void> addFavorites(Article article) async {
+    // url as key
+    await _box.put(article.url, article);
+  }
+
+  //////////// remove favorites ////////////////////
+  Future<void> removeFavorites(String url) async {
+    await _box.delete(url);
+  }
+
+  //////////// isFavorite ///////////////////////
+  bool isFavorite(String url) {
+    return _box.containsKey(url);
+  }
+
+  ///////////// load Favorite //////////////////////
+  List<Article> loadFavorites() {
+    return _box.values.toList();
   }
 }

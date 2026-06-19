@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/features/home/models/news_api_response.dart';
 import 'package:news_app/features/search/models/search_body.dart';
 import 'package:news_app/features/search/services/search_services.dart';

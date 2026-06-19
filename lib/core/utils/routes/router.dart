@@ -15,9 +15,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/features/favortie/views/pages/favorite.dart';
-import 'package:news_app/features/home/models/news_api_response.dart';
 import 'package:news_app/features/home/views/pages/article_details.dart';
 import 'package:news_app/features/home/views/pages/home.dart';
 import 'package:news_app/features/search/cubit/search_cubit.dart';

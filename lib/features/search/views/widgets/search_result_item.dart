@@ -1,10 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
-import 'package:news_app/features/home/models/news_api_response.dart';
 
 class SearchResultItem extends StatelessWidget {
   const SearchResultItem({super.key, required this.article});

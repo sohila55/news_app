@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/services/local_storage_db.dart';
 import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/features/home/models/news_api_response.dart';

@@ -1,20 +1,19 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
+import 'package:news_app/core/models/article.dart';
 import 'package:news_app/features/favortie/services/favorite_services.dart';
-import 'package:news_app/features/home/models/news_api_response.dart';
 
 part 'favorites_state.dart';
 
 class FavoritesCubit extends Cubit<FavoritesState> {
   FavoritesCubit() : super(FavoritesInitial());
 
-  final favService = FavoriteServices();
+  final favService = FavoriteHiveServices();
 
-  Future<void> getFavorites() async {
+  void getFavorites() {
     try {
       emit(FavoriteLoading());
-      final favorites = await favService.getFavorites();
+      final favorites = favService.loadFavorites();
 
       emit(FavoriteLoaded(article: favorites));
     } catch (e) {
@@ -22,20 +21,20 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     }
   }
 
-  Future<bool> isFavorite(String url) async {
-    return await favService.isFavorite(url);
+  bool isFavorite(String url) {
+    return favService.isFavorite(url);
   }
 
-  Future<void> toggleFavorites(Article article) async {
+  void toggleFavorites(Article article) {
     try {
-      final isFav = await isFavorite(article.url ?? '');
+      final isFav = isFavorite(article.url ?? '');
       if (isFav) {
-        await favService.removeFavorites(article.url ?? '');
+        favService.removeFavorites(article.url ?? '');
       } else {
-        await favService.addFavorites(article);
+        favService.addFavorites(article);
       }
 
-      final updated = await favService.getFavorites();
+      final updated = favService.loadFavorites();
       emit(FavoriteLoaded(article: updated));
     } catch (e) {
       emit(FavoriteError(messege: e.toString()));
