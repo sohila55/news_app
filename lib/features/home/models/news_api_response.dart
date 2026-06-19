@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class NewsApiResponse {
   final String status;
   final int totalResults;
@@ -66,6 +68,11 @@ class Article {
       content: map['content'],
     );
   }
+
+  String toJson() => json.encode(toMap());
+
+  factory Article.fromJson(String source) =>
+      Article.fromMap(json.decode(source));
 
   Map<String, dynamic> toMap() {
     return {

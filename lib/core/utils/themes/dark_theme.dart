@@ -14,4 +14,5 @@ class AppDarkColors {
   static const Color grey2Color = Color.fromARGB(255, 203, 200, 200);
 
   static const Color textColor = Colors.white;
+  static const Color redColor = Color(0xB1E01F1F);
 }

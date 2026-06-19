@@ -1,4 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/core/services/local_storage_db.dart';
+import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/features/home/models/news_api_response.dart';
 import 'package:news_app/features/home/models/top_headlines_body.dart';
 import 'package:news_app/features/home/services/home_services.dart';
@@ -9,6 +11,7 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit() : super(HomeInitial());
 
   final HomeServices _homeServices = HomeServices();
+  final SharedPrefs sharedPrefs = SharedPrefs();
 
   Future<void> getTopHeadLinesData() async {
     emit(TopHeadLineNewsLoading());
@@ -38,4 +41,34 @@ class HomeCubit extends Cubit<HomeState> {
       emit(RecommendedNewsError(e.toString()));
     }
   }
+
+  ///// favorite
+  // Future<void> setFavorite(Article article) async {
+  //   emit(FavoriteLoading());
+  //   try {
+  //     final favorites = await sharedPrefs.getListString(AppConstants.apiKey);
+  //     final List<Article> favArticle = [];
+  //     if (favorites != null) {
+  //       for (var item in favorites) {
+  //         final favItem = Article.fromJson(item);
+  //         favArticle.add(favItem);
+  //       }
+  //     }
+  //     final isFound = favArticle.any(
+  //       (favItem) => favItem.title == article.title,
+  //     );
+  //     if (isFound) {
+  //       final index = favArticle.indexWhere(
+  //         (favItem) => favItem.title == article.title,
+  //       );
+  //       favArticle.remove(favArticle[index]);
+  //       await sharedPrefs.setListString(
+  //         AppConstants.apiKey,
+  //         favArticle.map((e) => e.toJson()).toList(),
+  //       );
+  //       emit(FavoriteRemoved());
+
+  //     }
+  //   } catch (e) {}
+  // }
 }

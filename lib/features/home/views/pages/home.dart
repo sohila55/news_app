@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/core/view/widgets/app_drawer.dart';
 import 'package:news_app/core/view/widgets/line_text_buttons.dart';
+import 'package:news_app/features/favortie/cubit/favorites_cubit.dart';
 import 'package:news_app/features/home/cubit/home_cubit.dart';
 import 'package:news_app/features/home/views/widgets/breaking_now.dart';
 import 'package:news_app/features/home/views/widgets/recommended_news.dart';
@@ -43,6 +44,7 @@ class _HomeState extends State<Home> {
         body: Builder(
           builder: (context) {
             final homeCubit = BlocProvider.of<HomeCubit>(context);
+
             return SingleChildScrollView(
               scrollDirection: Axis.vertical,
 

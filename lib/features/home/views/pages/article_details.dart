@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/core/view/widgets/appbar_button.dart';
+import 'package:news_app/core/view/widgets/favorited_icon.dart';
 import 'package:news_app/features/home/models/news_api_response.dart';
 
 class ArticleDetails extends StatelessWidget {
@@ -46,11 +47,8 @@ class ArticleDetails extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        AppBarButton(
-                          iconData: Icons.favorite_border,
-                          hasPaddingBetween: true,
-                          onTap: () {},
-                        ),
+                        FavoritedIcon(article: article!),
+
                         const SizedBox(width: 8),
                         AppBarButton(
                           iconData: Icons.share,

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/core/view/widgets/app_drawer.dart';
+import 'package:news_app/core/view/widgets/article_widget.dart';
 import 'package:news_app/features/search/cubit/search_cubit.dart';
 import 'package:news_app/features/search/views/widgets/initial_search_page_content.dart';
 import 'package:news_app/features/search/views/widgets/search_result_item.dart';
@@ -40,7 +41,6 @@ class _SearchPageState extends State<SearchPage> {
           backgroundColor: AppDarkColors.blackColor,
           elevation: 0.0,
         ),
-        drawer: AppDrawer(),
         backgroundColor: AppDarkColors.blackColor,
         body: SafeArea(
           child: Padding(
@@ -153,7 +153,7 @@ class _SearchPageState extends State<SearchPage> {
                         child: ListView.separated(
                           itemBuilder: (context, index) {
                             final article = state.articles[index];
-                            return SearchResultItem(article: article);
+                            return ArticleWidget(article: article);
                           },
                           separatorBuilder: (context, index) {
                             return SizedBox(height: 30.0);

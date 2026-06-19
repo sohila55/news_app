@@ -7,6 +7,9 @@ class AppConstants {
   static const String topHeadlinesEndpoint = "v2/top-headlines";
   static const String everythingEndpoint = "v2/everything";
   static const String sourcesEndpoint = "/v2/top-headlines/sources";
+
+  static const String favoriteKey = 'favorite';
+
   ///// home Strings
   static const String breaking = 'Breaking now';
   static const String placeholderImg =

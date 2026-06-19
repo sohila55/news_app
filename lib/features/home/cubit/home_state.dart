@@ -31,3 +31,17 @@ class RecommendedNewsError extends HomeState {
   final String message;
   RecommendedNewsError(this.message);
 }
+
+class FavoriteLoading extends HomeState {}
+
+class FavoriteAdded extends HomeState {
+  final Article article;
+  FavoriteAdded(this.article);
+}
+
+class FavoriteRemoved extends HomeState {}
+
+class FavoriteError extends HomeState {
+  final String error;
+  FavoriteError(this.error);
+}

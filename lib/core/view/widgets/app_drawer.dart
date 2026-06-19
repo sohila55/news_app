@@ -69,9 +69,11 @@ class AppDrawer extends StatelessWidget {
                   child: DrawerItem(
                     icon: Icons.star_rate_sharp,
                     isActive: selectedIndex == 2,
-                    ontap: () {},
-                    title: 'Ai Assistant',
-                    subtitle: 'Ask & Summurize',
+                    ontap: () {
+                      Navigator.of(context).pushNamed(AppRoutes.favorite);
+                    },
+                    title: 'Favorite',
+                    subtitle: 'Favorite items',
                   ),
                 ),
                 Padding(
