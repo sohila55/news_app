@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/models/article.dart';
@@ -7,12 +8,16 @@ import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/core/utils/routes/router.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
+import 'package:news_app/features/auth/cubit/auth_cubit.dart';
+import 'package:news_app/features/auth/models/user_model.dart';
 import 'package:news_app/features/favortie/cubit/favorites_cubit.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:news_app/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter(); // sets up Hive in app documents directory
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // register all adapters BEFORE opening any box
   // source registeration first , becouse article adapter depends on source adapter
@@ -22,6 +27,10 @@ void main() async {
   // open boxes you need immediately at startup
 
   await Hive.openBox<Article>('favorites');
+  // ✅ guard against double-opening
+  if (!Hive.isBoxOpen('user')) {
+    await Hive.openBox('user');
+  }
 
   runApp(const MyApp());
 }
@@ -32,19 +41,43 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        final cubit = FavoritesCubit();
-        cubit.getFavorites();
-        return cubit;
-      },
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) {
+            final cubit = FavoritesCubit();
+            cubit.getFavorites();
+            return cubit;
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            final cubit = AuthCubit();
+            cubit.checkUser();
+            return cubit;
+          },
+        ),
+      ],
+      child: Builder(
+        builder: (context) {
+          return BlocBuilder<AuthCubit, AuthState>(
+            bloc: BlocProvider.of<AuthCubit>(context),
+            buildWhen: (previous, current) =>
+                current is AuthLoaded || current is AuthInitial,
+            builder: (context, state) {
+              return MaterialApp(
+                debugShowCheckedModeBanner: false,
 
-        title: AppConstants.appName,
-        theme: ThemeData(primaryColor: AppDarkColors.blackColor),
-        onGenerateRoute: AppRouter.onGenerateRoute,
-        initialRoute: AppRoutes.home,
+                title: AppConstants.appName,
+                theme: ThemeData(primaryColor: AppDarkColors.blackColor),
+                onGenerateRoute: AppRouter.onGenerateRoute,
+                initialRoute: state is AuthLoaded
+                    ? AppRoutes.home
+                    : AppRoutes.login,
+              );
+            },
+          );
+        },
       ),
     );
   }

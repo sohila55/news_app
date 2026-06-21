@@ -17,6 +17,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
+import 'package:news_app/features/auth/view/pages/create_account.dart';
+import 'package:news_app/features/auth/view/pages/login.dart';
+import 'package:news_app/features/auth/view/pages/profile.dart';
 import 'package:news_app/features/favortie/views/pages/favorite.dart';
 import 'package:news_app/features/home/views/pages/article_details.dart';
 import 'package:news_app/features/home/views/pages/home.dart';
@@ -47,6 +50,16 @@ class AppRouter {
       case AppRoutes.favorite:
         return MaterialPageRoute(
           builder: (_) => FavoritePage(),
+          settings: setting,
+        );
+      case AppRoutes.login:
+        return MaterialPageRoute(builder: (_) => Login(), settings: setting);
+      case AppRoutes.signUp:
+        return MaterialPageRoute(builder: (_) => SignUp(), settings: setting);
+
+      case AppRoutes.profile:
+        return MaterialPageRoute(
+          builder: (_) => ProfilePage(),
           settings: setting,
         );
 

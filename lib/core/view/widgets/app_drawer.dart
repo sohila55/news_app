@@ -81,7 +81,9 @@ class AppDrawer extends StatelessWidget {
                   child: DrawerItem(
                     icon: Icons.person,
                     isActive: selectedIndex == 3,
-                    ontap: () {},
+                    ontap: () {
+                      Navigator.of(context).pushNamed(AppRoutes.profile);
+                    },
                     title: 'Profile',
                     subtitle: 'Profile & Saved',
                   ),
