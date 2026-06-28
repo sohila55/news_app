@@ -1,16 +1,39 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/core/view/widgets/appbar_button.dart';
 import 'package:news_app/core/view/widgets/favorited_icon.dart';
+import 'package:news_app/features/reading_history/cubit/reading_history_cubit.dart';
 
-class ArticleDetails extends StatelessWidget {
+class ArticleDetails extends StatefulWidget {
   const ArticleDetails({super.key, required this.article});
 
   final Article? article;
+
+  @override
+  State<ArticleDetails> createState() => _ArticleDetailsState();
+}
+
+class _ArticleDetailsState extends State<ArticleDetails> {
+  late final ReadingHistoryCubit _readingHistoryCubit; // ← save reference here
+
+  @override
+  void initState() {
+    super.initState();
+    _readingHistoryCubit = context.read<ReadingHistoryCubit>(); // ← capture it
+    _readingHistoryCubit.startSession(widget.article!);
+  }
+
+  @override
+  void dispose() {
+    _readingHistoryCubit
+        .finishSession(); // ← use the saved reference, NOT context
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +41,7 @@ class ArticleDetails extends StatelessWidget {
 
     final parsedDate = DateFormat(
       'yyyy-MM-dd – kk:mm',
-    ).format(DateTime.parse(article!.publishedAt.toString()));
+    ).format(DateTime.parse(widget.article!.publishedAt.toString()));
 
     return Scaffold(
       backgroundColor: AppDarkColors.blackColor,
@@ -26,7 +49,8 @@ class ArticleDetails extends StatelessWidget {
         child: Stack(
           children: [
             CachedNetworkImage(
-              imageUrl: article?.urlToImage ?? AppConstants.placeholderImg,
+              imageUrl:
+                  widget.article?.urlToImage ?? AppConstants.placeholderImg,
               fit: BoxFit.cover,
               width: double.infinity,
               height: size.height * 0.5,
@@ -47,7 +71,7 @@ class ArticleDetails extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        FavoritedIcon(article: article!),
+                        FavoritedIcon(article: widget.article!),
 
                         const SizedBox(width: 8),
                         AppBarButton(
@@ -92,7 +116,7 @@ class ArticleDetails extends StatelessWidget {
                         ),
                         child: Text(
                           softWrap: true,
-                          '${article?.content}',
+                          '${widget.article?.content}',
                           style: TextTheme.of(context).titleLarge!.copyWith(
                             letterSpacing: 2.0,
                             height: 2,
@@ -132,7 +156,7 @@ class ArticleDetails extends StatelessWidget {
                     ),
                     child: Center(
                       child: Text(
-                        '${article?.source?.name}',
+                        '${widget.article?.source?.name}',
                         style: TextTheme.of(context).titleLarge!.copyWith(
                           color: AppDarkColors.black2Color,
                           fontWeight: FontWeight.bold,
@@ -144,7 +168,7 @@ class ArticleDetails extends StatelessWidget {
                   const SizedBox(height: 10.0),
 
                   Text(
-                    '${article?.title}',
+                    '${widget.article?.title}',
                     style: TextTheme.of(context).titleLarge!.copyWith(
                       color: AppDarkColors.whiteColor,
                       fontWeight: FontWeight.bold,
@@ -156,13 +180,14 @@ class ArticleDetails extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         backgroundImage: CachedNetworkImageProvider(
-                          article?.urlToImage ?? AppConstants.placeholderImg,
+                          widget.article?.urlToImage ??
+                              AppConstants.placeholderImg,
                         ),
                       ),
                       const SizedBox(width: 15.0),
 
                       Text(
-                        '${article?.author}  | $parsedDate',
+                        '${widget.article?.author}  | $parsedDate',
                         style: TextTheme.of(context).titleSmall!.copyWith(
                           color: AppDarkColors.greyColor,
                           fontWeight: FontWeight.bold,

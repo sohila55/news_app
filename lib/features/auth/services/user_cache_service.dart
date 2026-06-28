@@ -22,7 +22,8 @@ class UserCacheHiveService extends UserCacheService {
   UserModel? getUser() {
     final user = _box.get(_userKey);
     if (user == null) return null;
-    return UserModel.fromMap(Map<String, dynamic>.from(user));
+    final map = Map<String, dynamic>.from(user);
+    return UserModel.fromMap(map, map['uid'] ?? '');
   }
 
   @override

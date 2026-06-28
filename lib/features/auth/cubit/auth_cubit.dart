@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:equatable/equatable.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive/hive.dart';
 import 'package:news_app/features/auth/models/user_model.dart';
 import 'package:news_app/features/auth/services/auth_services.dart';
 import 'package:news_app/features/auth/services/user_cache_service.dart';
+import 'package:news_app/features/reading_history/models/reading_history_model.dart';
 
 part 'auth_state.dart';
 
@@ -15,22 +19,33 @@ class AuthCubit extends Cubit<AuthState> {
 
   //////////////// sign up ////////////////////////
 
-  Future<void> signUp(String password, String email, String name) async {
+  Future<void> _openReadingHistoryBox(String uid) async {
+    final boxName = 'reading_history_$uid';
+    if (!Hive.isBoxOpen(boxName)) {
+      await Hive.openBox<ReadingHistoryModel>(boxName);
+    }
+  }
+
+  Future<void> signUp(
+    String password,
+    String email,
+    String name,
+    File? photo,
+  ) async {
     emit(AuthLoading());
 
     try {
-      final user = await _authServices.signUpUsingEmail(password, email, name);
+      final user = await _authServices.signUpUsingEmail(
+        password,
+        email,
+        name,
+        photo,
+      );
       _cacheServices.saveUser(user);
-      if (!isClosed) {
-        // ✅ safety check
-        emit(AuthLoaded(user: user));
-      }
+      _openReadingHistoryBox(user.uid);
+      emit(AuthLoaded(user: user));
     } catch (e) {
-      if (!isClosed) {
-        // ✅ safety check
-
-        emit(AuthError(message: e.toString()));
-      }
+      emit(AuthError(message: e.toString()));
     }
   }
 
@@ -42,6 +57,8 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final user = await _authServices.loginUsingEmail(password, email);
       _cacheServices.saveUser(user);
+      _openReadingHistoryBox(user.uid);
+
       emit(AuthLoaded(user: user));
     } on FirebaseAuthException catch (e) {
       emit(AuthError(message: e.toString()));
@@ -61,6 +78,8 @@ class AuthCubit extends Cubit<AuthState> {
         final cachedUser = _cacheServices.getUser();
 
         if (cachedUser != null) {
+          _openReadingHistoryBox(cachedUser.uid);
+
           emit(AuthLoaded(user: cachedUser));
           return;
         }
@@ -70,6 +89,8 @@ class AuthCubit extends Cubit<AuthState> {
       if (currentUser != null) {
         final user = UserModel.fromFirebase(currentUser);
         _cacheServices.saveUser(user);
+        _openReadingHistoryBox(user.uid);
+
         emit(AuthLoaded(user: user));
         return;
       }

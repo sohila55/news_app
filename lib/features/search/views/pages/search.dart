@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
-import 'package:news_app/core/view/widgets/app_drawer.dart';
 import 'package:news_app/core/view/widgets/article_widget.dart';
 import 'package:news_app/features/search/cubit/search_cubit.dart';
 import 'package:news_app/features/search/views/widgets/initial_search_page_content.dart';
-import 'package:news_app/features/search/views/widgets/search_result_item.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});

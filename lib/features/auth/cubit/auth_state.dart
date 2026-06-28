@@ -14,6 +14,8 @@ final class AuthLoading extends AuthState {}
 final class AuthLoaded extends AuthState {
   final UserModel user;
   const AuthLoaded({required this.user});
+  @override
+  List<Object> get props => [user];
 }
 
 final class AuthLogOut extends AuthState {}
@@ -21,4 +23,6 @@ final class AuthLogOut extends AuthState {}
 final class AuthError extends AuthState {
   final String message;
   const AuthError({required this.message});
+  @override
+  List<Object> get props => [message];
 }

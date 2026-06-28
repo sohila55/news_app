@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 
 class DrawerItem extends StatefulWidget {

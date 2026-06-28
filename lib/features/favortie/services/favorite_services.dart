@@ -1,9 +1,5 @@
-import 'dart:convert';
-
 import 'package:hive/hive.dart';
 import 'package:news_app/core/models/article.dart';
-import 'package:news_app/core/services/local_storage_db.dart';
-import 'package:news_app/core/utils/constants.dart';
 
 /*
 class FavoriteSharedPreferenceServices {

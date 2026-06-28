@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/utils/constants.dart';
-import 'package:news_app/core/utils/routes/router.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/features/auth/cubit/auth_cubit.dart';

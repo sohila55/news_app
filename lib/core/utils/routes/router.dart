@@ -19,7 +19,7 @@ import 'package:news_app/core/models/article.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/features/auth/view/pages/create_account.dart';
 import 'package:news_app/features/auth/view/pages/login.dart';
-import 'package:news_app/features/auth/view/pages/profile.dart';
+import 'package:news_app/features/profile/views/pages/profile.dart';
 import 'package:news_app/features/favortie/views/pages/favorite.dart';
 import 'package:news_app/features/home/views/pages/article_details.dart';
 import 'package:news_app/features/home/views/pages/home.dart';

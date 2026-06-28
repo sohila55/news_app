@@ -6,6 +6,7 @@ class UserModel {
   final String email;
   final String createdAt;
   final String password;
+  final String? image;
 
   UserModel({
     required this.name,
@@ -13,6 +14,7 @@ class UserModel {
     required this.email,
     required this.createdAt,
     required this.password,
+    this.image,
   });
 
   // ── from Firebase Auth User (right after register/login) ──
@@ -23,16 +25,18 @@ class UserModel {
       email: firebaseUser.email ?? '',
       createdAt: DateTime.now().toIso8601String(),
       password: firebaseUser.uid,
+      image: firebaseUser.photoURL,
     );
   }
 
-  factory UserModel.fromMap(Map<String, dynamic> map) {
+  factory UserModel.fromMap(Map<String, dynamic> map, String uid) {
     return UserModel(
-      uid: map['uid'] ?? '',
+      uid: uid,
       name: map['name'] ?? '',
       email: map['email'] ?? '',
       createdAt: map['createdAt'] ?? DateTime.now().toIso8601String(),
       password: map['password'] ?? '',
+      image: map['image'],
     );
   }
 
@@ -44,6 +48,7 @@ class UserModel {
       'email': email,
       'createdAt': createdAt,
       'password': password,
+      'image': image,
     };
   }
 
@@ -54,6 +59,7 @@ class UserModel {
       email: email,
       createdAt: createdAt,
       password: password,
+      image: image,
     );
   }
 }

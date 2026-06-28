@@ -9,9 +9,11 @@ import 'package:news_app/core/utils/routes/router.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
 import 'package:news_app/core/utils/themes/dark_theme.dart';
 import 'package:news_app/features/auth/cubit/auth_cubit.dart';
-import 'package:news_app/features/auth/models/user_model.dart';
 import 'package:news_app/features/favortie/cubit/favorites_cubit.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:news_app/features/reading_history/cubit/reading_history_cubit.dart';
+import 'package:news_app/features/reading_history/models/reading_history_adapter.dart';
+import 'package:news_app/features/reading_history/models/reading_history_model.dart';
 import 'package:news_app/firebase_options.dart';
 
 void main() async {
@@ -23,10 +25,12 @@ void main() async {
   // source registeration first , becouse article adapter depends on source adapter
   Hive.registerAdapter(SourceAdapter());
   Hive.registerAdapter(ArticleAdapter());
+  Hive.registerAdapter(ReadingHistoryAdapter());
 
   // open boxes you need immediately at startup
 
   await Hive.openBox<Article>('favorites');
+  // await Hive.openBox<ReadingHistoryModel>('reading_history_$uid');
   // ✅ guard against double-opening
   if (!Hive.isBoxOpen('user')) {
     await Hive.openBox('user');
@@ -55,6 +59,17 @@ class MyApp extends StatelessWidget {
             final cubit = AuthCubit();
             cubit.checkUser();
             return cubit;
+          },
+        ),
+
+        BlocProvider<ReadingHistoryCubit>(
+          create: (context) {
+            final authState = context.read<AuthCubit>().state;
+            if (authState is AuthLoaded) {
+              return ReadingHistoryCubit(userId: authState.user.uid)
+                ..loadHistory();
+            }
+            return ReadingHistoryCubit(userId: ''); // fallback, won't be used
           },
         ),
       ],

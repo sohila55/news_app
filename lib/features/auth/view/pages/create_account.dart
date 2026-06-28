@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:news_app/core/utils/constants.dart';
 import 'package:news_app/core/utils/routes/routes.dart';
@@ -19,8 +22,8 @@ class SignUp extends StatefulWidget {
 class _SignUpState extends State<SignUp> {
   late TextEditingController email;
   late TextEditingController name;
-
   late TextEditingController password;
+  File? _selectedImage;
 
   GlobalKey<FormState> formState = GlobalKey<FormState>();
 
@@ -29,7 +32,6 @@ class _SignUpState extends State<SignUp> {
     super.initState();
     email = TextEditingController();
     name = TextEditingController();
-
     password = TextEditingController();
   }
 
@@ -40,6 +42,18 @@ class _SignUpState extends State<SignUp> {
     name.dispose();
 
     super.dispose();
+  }
+
+  Future<void> pickImage() async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 70, // compress to save storage
+    );
+
+    if (picked != null) {
+      setState(() => _selectedImage = File(picked.path));
+    }
   }
 
   @override
@@ -88,6 +102,41 @@ class _SignUpState extends State<SignUp> {
                     ),
                   ),
 
+                  SizedBox(height: 16.0),
+                  Center(
+                    child: InkWell(
+                      onTap: () {
+                        pickImage();
+                      },
+                      child: CircleAvatar(
+                        radius: 50,
+                        backgroundColor: AppDarkColors.greyColor,
+                        backgroundImage: _selectedImage != null
+                            ? FileImage(
+                                _selectedImage!,
+                              ) // show local file before upload
+                            : null,
+                        child: _selectedImage == null
+                            ? Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.camera_alt,
+                                    color: AppDarkColors.whiteColor,
+                                  ),
+                                  Text(
+                                    'Add photo',
+                                    style: TextStyle(
+                                      color: AppDarkColors.whiteColor,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : null,
+                      ),
+                    ),
+                  ),
                   SizedBox(height: 16.0),
 
                   CustomFormField(
@@ -160,10 +209,12 @@ class _SignUpState extends State<SignUp> {
                       }
                       return CustomButton(
                         ontap: () async {
+                          print('Selected image: ${_selectedImage?.path}');
                           await cubit.signUp(
                             password.text,
                             email.text,
                             name.text,
+                            _selectedImage,
                           );
                         },
                         title: 'Create account ',

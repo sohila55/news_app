@@ -7,7 +7,7 @@ class CustomButton extends StatelessWidget {
   }
   final VoidCallback? ontap;
   final String? title;
-  bool isLoading;
+  final bool isLoading;
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
