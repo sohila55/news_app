@@ -5,6 +5,7 @@ import 'package:news_app/features/reading_history/models/reading_history_model.d
 import 'package:news_app/features/reading_history/repository/reading_history_repository.dart';
 import 'package:news_app/features/reading_history/services/reading_history_cache_services.dart';
 import 'package:news_app/features/reading_history/services/reading_history_services.dart';
+import 'package:news_app/features/streak/services/streak_services.dart';
 
 part 'reading_history_state.dart';
 
@@ -16,6 +17,7 @@ class ReadingHistoryCubit extends Cubit<ReadingHistoryState> {
     _repository = ReadingHistoryRepositoryImpl(
       readingCacheService: ReadingHistoryCacheServiceImpl(uid: userId),
       readingServices: ReadingHistoryServicesImpl(userId: userId),
+      streakService: StreakServicesImpl(),
     );
   }
 
@@ -79,4 +81,7 @@ class ReadingHistoryCubit extends Cubit<ReadingHistoryState> {
     }
     return 0;
   }
+
+  // inside ReadingHistoryCubit
+  ReadingHistoryRepository get repository => _repository;
 }

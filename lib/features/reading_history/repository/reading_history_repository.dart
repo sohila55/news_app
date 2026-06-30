@@ -2,6 +2,7 @@ import 'package:news_app/core/models/article.dart';
 import 'package:news_app/features/reading_history/models/reading_history_model.dart';
 import 'package:news_app/features/reading_history/services/reading_history_cache_services.dart';
 import 'package:news_app/features/reading_history/services/reading_history_services.dart';
+import 'package:news_app/features/streak/services/streak_services.dart';
 
 abstract class ReadingHistoryRepository {
   void startReading(Article article);
@@ -9,16 +10,20 @@ abstract class ReadingHistoryRepository {
   List<ReadingHistoryModel> getHistory();
   void clearHistory();
   void removeSession(String articleId);
+  int getStreak();
 }
 
 class ReadingHistoryRepositoryImpl implements ReadingHistoryRepository {
   final ReadingHistoryCacheService _readingCacheService;
   final ReadingHistoryServices _readingServices;
+  final StreakServices _streakServices;
   ReadingHistoryRepositoryImpl({
     required ReadingHistoryCacheService readingCacheService,
     required ReadingHistoryServices readingServices,
+    required StreakServices streakService,
   }) : _readingCacheService = readingCacheService,
-       _readingServices = readingServices;
+       _readingServices = readingServices,
+       _streakServices = streakService;
 
   @override
   void clearHistory() {
@@ -49,5 +54,12 @@ class ReadingHistoryRepositoryImpl implements ReadingHistoryRepository {
   @override
   void startReading(Article article) {
     _readingServices.startReadingSession(article);
+  }
+
+  @override
+  int getStreak() {
+    final history = _readingCacheService.getSessions();
+    final streak = _streakServices.calculateStreak(history);
+    return streak;
   }
 }

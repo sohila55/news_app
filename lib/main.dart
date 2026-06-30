@@ -14,6 +14,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:news_app/features/reading_history/cubit/reading_history_cubit.dart';
 import 'package:news_app/features/reading_history/models/reading_history_adapter.dart';
 import 'package:news_app/features/reading_history/models/reading_history_model.dart';
+import 'package:news_app/features/streak/cubit/streak_cubit.dart';
 import 'package:news_app/firebase_options.dart';
 
 void main() async {
@@ -70,6 +71,14 @@ class MyApp extends StatelessWidget {
                 ..loadHistory();
             }
             return ReadingHistoryCubit(userId: ''); // fallback, won't be used
+          },
+        ),
+
+        BlocProvider(
+          create: (context) {
+            return StreakCubit(
+              repository: context.read<ReadingHistoryCubit>().repository,
+            )..loadStreak();
           },
         ),
       ],

@@ -18,8 +18,10 @@ abstract class ReadingHistoryCacheService {
 class ReadingHistoryCacheServiceImpl extends ReadingHistoryCacheService {
   final String uid;
   ReadingHistoryCacheServiceImpl({required this.uid});
+
   Box<ReadingHistoryModel> get _box =>
       Hive.box<ReadingHistoryModel>('reading_history_$uid');
+
   @override
   Future<void> saveSession(ReadingHistoryModel session) async {
     await _box.put(session.articleId, session);
@@ -27,6 +29,9 @@ class ReadingHistoryCacheServiceImpl extends ReadingHistoryCacheService {
 
   @override
   List<ReadingHistoryModel> getSessions() {
+    print(
+      'getSessions called, box open: ${Hive.isBoxOpen('reading_history_$uid')}',
+    );
     return _box.values.toList();
   }
 

@@ -11,14 +11,26 @@ import 'package:news_app/features/profile/views/widgets/readingstreak_and_timesp
 import 'package:news_app/features/profile/views/widgets/user_data_section.dart';
 import 'package:news_app/features/profile/views/widgets/user_reading_timeline.dart';
 import 'package:news_app/features/reading_history/cubit/reading_history_cubit.dart';
+import 'package:news_app/features/streak/cubit/streak_cubit.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<StreakCubit>().loadStreak();
+    context.read<ReadingHistoryCubit>().loadHistory();
+  }
 
   @override
   Widget build(BuildContext context) {
     final cubit = BlocProvider.of<AuthCubit>(context);
-
     // final String data = DateFormat('MMM,d,y').format(DateTime.parse(user.createdAt.toString()))
     return Scaffold(
       backgroundColor: AppDarkColors.deepNavyBlack,
@@ -69,8 +81,12 @@ class ProfilePage extends StatelessWidget {
                   children: [
                     BlocBuilder<ReadingHistoryCubit, ReadingHistoryState>(
                       builder: (context, state) {
-                        final cubit = context.read<ReadingHistoryCubit>();
-                        final minutes = cubit.totalReadingMinutes;
+                        final minutes = state is ReadingHistoryLoaded
+                            ? state.readingHistory.fold(
+                                0,
+                                (sum, item) => sum + item.readingMinutes,
+                              )
+                            : 0;
                         final display = minutes >= 60
                             ? '${(minutes / 60).floor()}h'
                             : '${minutes}m';
@@ -81,10 +97,21 @@ class ProfilePage extends StatelessWidget {
                         );
                       },
                     ),
-                    ReadingStreakAndTimeSpent(
-                      endTitle: 'Streak',
-                      icon: Icons.stream,
-                      midTitle: '23d',
+                    BlocBuilder<StreakCubit, StreakState>(
+                      builder: (context, state) {
+                        if (state is StreakLoaded) {
+                          return ReadingStreakAndTimeSpent(
+                            endTitle: 'Streak',
+                            icon: Icons.stream,
+                            midTitle: '${state.streak}',
+                          );
+                        }
+                        return ReadingStreakAndTimeSpent(
+                          endTitle: 'Streak',
+                          icon: Icons.stream,
+                          midTitle: '0',
+                        );
+                      },
                     ),
                     ReadingStreakAndTimeSpent(
                       endTitle: 'Badges',
